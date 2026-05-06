@@ -1,2 +1,149 @@
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 language: "ko-KR"
+early_access: true
+
+tone_instructions: "간결하고 실용적으로. 불필요한 칭찬 없이 핵심만 짚어줘."
+
+reviews:
+  profile: "assertive"
+  request_changes_workflow: true
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  finishing_touches:
+    docstrings:
+      enabled: true
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+    base_branches:
+      - "main"
+      - "master"
+      - "develop"
+      - "release/.*"
+    ignore_title_keywords:
+      - "WIP"
+      - "wip"
+      - "[skip review]"
+      - "[no review]"
+    labels:
+      - "!do-not-review"
+    ignore_usernames:
+      - "dependabot[bot]"
+      - "renovate[bot]"
+      - "github-actions[bot]"
+
+  path_filters:
+    - "!**/node_modules/**"
+    - "!**/vendor/**"
+    - "!**/target/**"
+    - "!**/.next/**"
+    - "!**/dist/**"
+    - "!**/build/**"
+    - "!**/.github/**"
+    - "!**/.vscode/**"
+    - "!**/pnpm-lock.yaml"
+    - "!**/package-lock.json"
+    - "!**/yarn.lock"
+    - "!**/Cargo.lock"
+    - "!**/composer.lock"
+    - "!**/poetry.lock"
+    - "!**/*.min.js"
+    - "!**/*.min.css"
+    - "!**/*.map"
+    - "!**/*.svg"
+    - "!**/*.png"
+    - "!**/*.jpg"
+    - "!**/*.ico"
+    - "!**/*.woff*"
+    - "!**/*.ttf"
+
+  path_instructions:
+    - path: "**/*.ts"
+      instructions: |
+        TypeScript 리뷰 시:
+        - 타입 안전성 확인: any 사용 최소화, 적절한 제네릭 활용
+        - null/undefined 처리가 적절한지 확인
+        - 불필요한 타입 단언(as) 사용 지적
+        - async/await 에러 핸들링 확인
+    - path: "**/*.tsx"
+      instructions: |
+        React/TSX 리뷰 시:
+        - 컴포넌트 props 타입 정의 확인
+        - 불필요한 리렌더링 가능성 확인
+        - hooks 규칙 준수 여부 확인
+        - key prop 누락 확인
+    - path: "**/*.rs"
+      instructions: |
+        Rust 리뷰 시:
+        - 소유권과 라이프타임 사용이 적절한지 확인
+        - unwrap() 남용 지적, 적절한 에러 처리 권장
+        - unsafe 블록 사용 시 반드시 사유 확인
+        - Clone 불필요한 사용 지적
+    - path: "**/*.py"
+      instructions: |
+        Python 리뷰 시:
+        - 타입 힌트 사용 권장
+        - 예외 처리 범위가 적절한지 확인 (bare except 지적)
+        - f-string 사용 권장 (format, % 대신)
+        - 가변 기본 인자 사용 지적
+    - path: "**/*.php"
+      instructions: |
+        Laravel/PHP 리뷰 시:
+        - N+1 쿼리 문제 확인 (eager loading 누락)
+        - Mass assignment 취약점 확인 ($fillable, $guarded)
+        - Request validation 누락 확인
+        - 트랜잭션 필요 여부 확인
+        - 컨트롤러에 비즈니스 로직 과다 여부 확인
+    - path: "**/migrations/**"
+      instructions: |
+        마이그레이션 리뷰 시:
+        - rollback (down 메서드) 정의 확인
+        - 대용량 테이블 변경 시 잠금 영향 확인
+        - 인덱스 추가/제거 적절성 확인
+        - 외래키 제약조건 확인
+        - 데이터 손실 가능성 확인
+    - path: "**/tests/**"
+      instructions: |
+        테스트 리뷰 시:
+        - 테스트 이름이 의도를 명확히 설명하는지 확인
+        - 엣지 케이스 커버리지 확인
+        - 테스트 간 의존성 없는지 확인
+    - path: "**/Dockerfile*"
+      instructions: |
+        Dockerfile 리뷰 시:
+        - 멀티스테이지 빌드 활용 여부 확인
+        - 불필요한 레이어 최소화
+        - 보안: root 사용자 실행 지적
+        - .dockerignore 누락 확인
+
+  tools:
+    eslint:
+      enabled: true
+    biome:
+      enabled: true
+    ruff:
+      enabled: true
+    clippy:
+      enabled: true
+    phpstan:
+      enabled: true
+      level: "default"
+    gitleaks:
+      enabled: true
+    shellcheck:
+      enabled: true
+    hadolint:
+      enabled: true
+    markdownlint:
+      enabled: true
+    yamllint:
+      enabled: true
+    ast-grep:
+      enabled: true
+
+chat:
+  auto_reply: true
