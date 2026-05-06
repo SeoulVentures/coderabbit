@@ -106,6 +106,23 @@ reviews:
         - 인덱스 추가/제거 적절성 확인
         - 외래키 제약조건 확인
         - 데이터 손실 가능성 확인
+        - **FK 정합성 회귀 방지 (regle 생태계 공통, 2026-05-05 PR #341 학습)**:
+          1. `REFERENCES <table>` 작성 시 deprecated 테이블 (예: `users`) 이 아닌
+             현행 인증 주체 테이블 (예: `members`) 을 참조하는지 확인. legacy
+             테이블은 backward-compat 으로 유지되나 신규 row 가 안 생기므로 새
+             FK 가 거기에 걸리면 신규 사용자만 위반.
+          2. auth/shop/member 등 핵심 도메인 테이블 rename·전환 PR 은 동일
+             리포의 모든 migration 에서 `REFERENCES <old_table>` grep 결과가
+             0 인지 확인. 누락 row 는 기존 사용자에게는 우연히 맞아 회귀가
+             지연 표면화됨.
+          3. ALTER 로 FK 타겟을 변경하는 migration 은 사전에
+             `SELECT count(*) FROM <child> WHERE <col> NOT IN (SELECT id FROM
+             <new_target>)` 로 분리 row 0 확인 절차가 commit message / PR 설명
+             에 있는지 검토. 분리 row 가 운영 DB 에 있으면 ALTER fail → systemd
+             loop.
+          4. 신규 `REFERENCES` 가 추가된 PR 은 invite member 등 *신규* 사용자
+             E2E 검증 흔적 (테스트 또는 PR description) 이 있는지 확인. 기존
+             사용자만 검증한 경우 회귀가 가려짐.
     - path: "**/tests/**"
       instructions: |
         테스트 리뷰 시:
