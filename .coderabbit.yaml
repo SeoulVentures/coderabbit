@@ -88,13 +88,9 @@ reviews:
     - "!**/__generated__/**"
     - "!**/.sqlx/**"
     - "!**/sqlx-data.json"
-    - "!**/prisma/migrations/**"
-    - "!**/schema.graphql"
     - "!**/graphql.schema.json"
-    - "!**/openapi.json"
-    - "!**/openapi.yaml"
     - "!**/swagger.json"
-    - "!**/*.d.ts"
+    - "!**/next-env.d.ts"
     - "!**/_ide_helper*.php"
     - "!**/.phpstorm.meta.php"
 
@@ -127,9 +123,8 @@ reviews:
     - "!**/*.gz"
     - "!**/*.wasm"
 
-    # --- 로그 / 로컬 ---
+    # --- 로그 ---
     - "!**/*.log"
-    - "!**/.env.example"
 
   path_instructions:
     - path: "**/*.ts"
