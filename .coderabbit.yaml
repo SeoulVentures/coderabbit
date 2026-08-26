@@ -37,29 +37,99 @@ reviews:
       - "github-actions[bot]"
 
   path_filters:
+    # --- 의존성 / 빌드 산출물 ---
     - "!**/node_modules/**"
     - "!**/vendor/**"
     - "!**/target/**"
     - "!**/.next/**"
+    - "!**/.nuxt/**"
+    - "!**/.svelte-kit/**"
     - "!**/dist/**"
     - "!**/build/**"
+    - "!**/out/**"
+    - "!**/coverage/**"
+    - "!**/__pycache__/**"
+    - "!**/.venv/**"
+    - "!**/venv/**"
+    - "!**/storage/framework/**"
+    - "!**/bootstrap/cache/**"
+    - "!**/public/build/**"
+    - "!**/public/hot"
+
+    # --- 설정 / 메타 ---
     - "!**/.github/**"
     - "!**/.vscode/**"
+    - "!**/.idea/**"
+
+    # --- 락파일 ---
     - "!**/pnpm-lock.yaml"
     - "!**/package-lock.json"
     - "!**/yarn.lock"
+    - "!**/bun.lockb"
     - "!**/Cargo.lock"
     - "!**/composer.lock"
     - "!**/poetry.lock"
+    - "!**/uv.lock"
+    - "!**/Gemfile.lock"
+    - "!**/go.sum"
+
+    # --- 코드 생성물 (generated) ---
+    - "!**/*.generated.*"
+    - "!**/*_generated.*"
+    - "!**/*.gen.go"
+    - "!**/*_pb2.py"
+    - "!**/*_pb2_grpc.py"
+    - "!**/*.pb.go"
+    - "!**/*_pb.js"
+    - "!**/*_pb.ts"
+    - "!**/*.g.dart"
+    - "!**/*.freezed.dart"
+    - "!**/generated/**"
+    - "!**/__generated__/**"
+    - "!**/.sqlx/**"
+    - "!**/sqlx-data.json"
+    - "!**/prisma/migrations/**"
+    - "!**/schema.graphql"
+    - "!**/graphql.schema.json"
+    - "!**/openapi.json"
+    - "!**/openapi.yaml"
+    - "!**/swagger.json"
+    - "!**/*.d.ts"
+    - "!**/_ide_helper*.php"
+    - "!**/.phpstorm.meta.php"
+
+    # --- 스냅샷 / 픽스처 ---
+    - "!**/__snapshots__/**"
+    - "!**/*.snap"
+    - "!**/testdata/**"
+    - "!**/fixtures/**/*.json"
+
+    # --- 미니파이 / 번들 ---
     - "!**/*.min.js"
     - "!**/*.min.css"
     - "!**/*.map"
+    - "!**/*.bundle.js"
+
+    # --- 바이너리 / 에셋 ---
     - "!**/*.svg"
     - "!**/*.png"
     - "!**/*.jpg"
+    - "!**/*.jpeg"
+    - "!**/*.gif"
+    - "!**/*.webp"
     - "!**/*.ico"
+    - "!**/*.pdf"
     - "!**/*.woff*"
     - "!**/*.ttf"
+    - "!**/*.otf"
+    - "!**/*.eot"
+    - "!**/*.zip"
+    - "!**/*.gz"
+    - "!**/*.wasm"
+
+    # --- 로그 / 로컬 ---
+    - "!**/*.log"
+    - "!**/.env.example"
 
   path_instructions:
     - path: "**/*.ts"
